@@ -1,0 +1,9 @@
+{
+  "name": "Treino — Diário Science Based",
+  "short_name": "Meu Treino",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0f13",
+  "theme_color": "#111318",
+  "description": "Diário pessoal de treinamento."
+}

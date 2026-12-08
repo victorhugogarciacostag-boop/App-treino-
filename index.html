@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="description" content="Diário pessoal de treinamento com controle de séries, RIR, RPE e progressão.">
+<link rel="manifest" href="manifest.json">
+<title>Treino — Diário Science Based</title>
+<style>
+:root{--bg:#0d0f13;--panel:#171a21;--panel2:#20242d;--line:#2d333e;--txt:#f2f4f8;--muted:#9ba4b3;--accent:#b7f36b;--red:#ff7777;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0d0f13ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-left))}
+.top{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+main{max-width:900px;margin:auto;padding:18px 14px 100px}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}
+nav button{white-space:nowrap}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 13px;border-radius:11px;font-weight:650;cursor:pointer}
+button.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+button.ghost{background:transparent}button.danger{color:var(--red)}
+button.active{border-color:var(--accent);color:var(--accent);background:#b7f36b12}
+h1{font-size:26px;margin:8px 0 4px}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+p.sub,.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin:10px 0}
+.stat{font-size:25px;font-weight:800}.statlabel{font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;background:#101319;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px;font:inherit;min-width:0}
+textarea{min-height:75px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.exercise{display:flex;gap:12px;align-items:center}.thumb{width:64px;height:64px;border-radius:12px;background:#252b35;object-fit:cover;flex:none}
+.pill{font-size:11px;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:4px 8px}
+.set{display:grid;grid-template-columns:1.05fr .8fr .8fr .65fr .65fr auto;gap:6px;align-items:center;margin:8px 0}
+.set input,.set select{padding:9px 7px;font-size:13px}.sethead{font-size:10px;color:var(--muted);text-align:center}
+.set.done{opacity:.55}.set.done input{text-decoration:line-through}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.empty{padding:30px 12px;text-align:center;color:var(--muted)}
+.hidden{display:none!important}.small{font-size:12px}.tag{color:var(--accent);font-size:11px;font-weight:750}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#252b35;border:1px solid var(--line);padding:11px 16px;border-radius:12px;z-index:20;display:none}
+.timer{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:1fr 1fr 1fr 1fr auto}.set .rir{display:none}.sethead .rir{display:none}.formgrid{grid-template-columns:1fr 1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">TREINO <small>diário science based</small></div><div class="row"><span class="pill" id="saveState">Salvo neste aparelho</span><button class="ghost" id="backupTop">Backup</button></div></div></header>
+<main>
+<nav id="tabs">
+<button class="active" data-tab="home">Visão geral</button><button data-tab="sessions">Treinos</button><button data-tab="library">Exercícios</button><button data-tab="history">Histórico</button><button data-tab="settings">Dados</button>
+</nav>
+<section id="home" class="page">
+<h1>Seu treinamento, sob controle.</h1><p class="sub">Registre séries, esforço e evolução sem perder a liberdade de programar.</p>
+<div class="grid">
+<div class="card"><div class="stat" id="statWorkouts">0</div><div class="statlabel">Treinos registrados</div></div>
+<div class="card"><div class="stat" id="statExercises">0</div><div class="statlabel">Exercícios cadastrados</div></div>
+<div class="card"><div class="stat" id="statSets">0</div><div class="statlabel">Séries efetivas registradas</div></div>
+<div class="card"><div class="stat" id="statVolume">0</div><div class="statlabel">Volume total (kg)</div></div>
+</div>
+<div class="card"><div class="row between"><h2>Começar</h2><span class="tag">REGISTRO RÁPIDO</span></div>
+<label>Nome do treino</label><input id="quickName" placeholder="Ex.: Pull A — costas e bíceps">
+<div class="row" style="margin-top:12px"><button class="primary" id="startWorkout">Iniciar treino</button><button id="newExerciseHome">Cadastrar exercício</button></div></div>
+<div class="card"><h2>Últimos treinos</h2><div id="recent"></div></div>
+</section>
+<section id="sessions" class="page hidden">
+<div class="row between"><div><h1>Treinos</h1><p class="sub">Monte sessões e registre o que realmente executou.</p></div><button class="primary" id="createWorkout">＋ Novo treino</button></div>
+<div id="activeWorkout"></div><div id="workoutList"></div>
+</section>
+<section id="library" class="page hidden">
+<div class="row between"><div><h1>Exercícios</h1><p class="sub">Sua biblioteca pessoal, com demonstrações opcionais.</p></div><button class="primary" id="addExercise">＋ Exercício</button></div>
+<input id="exerciseSearch" placeholder="Buscar exercício..." style="margin:8px 0 12px">
+<div id="exerciseList"></div>
+</section>
+<section id="history" class="page hidden">
+<h1>Histórico e progressão</h1><p class="sub">Compare carga, repetições, volume e esforço ao longo do tempo.</p>
+<div class="card"><label>Exercício</label><select id="historyExercise"></select><div id="progressSummary" style="margin-top:12px"></div></div>
+<div id="historyList"></div>
+</section>
+<section id="settings" class="page hidden">
+<h1>Dados e preferências</h1><p class="sub">Os dados ficam salvos localmente neste navegador/aparelho.</p>
+<div class="card"><h2>Backup e restauração</h2><p class="muted">Exporte um arquivo JSON para guardar seus treinos. Importe esse arquivo para recuperar ou transferir seus dados.</p><div class="row"><button class="primary" id="exportBtn">Exportar backup</button><button id="importBtn">Importar backup</button><input type="file" id="importFile" accept=".json,application/json" class="hidden"></div></div>
+<div class="card"><h2>Instalar no celular</h2><p class="muted">Publique os arquivos em um endereço HTTPS (por exemplo, GitHub Pages), abra no navegador e use “Adicionar à Tela de Início”. O app pode funcionar offline depois de carregado.</p></div>
+<div class="card"><h2>Gerenciar dados</h2><button class="danger" id="clearData">Apagar todos os dados deste aparelho</button></div>
+</section>
+<footer>Treino pessoal • Seus registros são seus. Faça backups regularmente.</footer>
+</main>
+<div class="toast" id="toast"></div>
+<dialog id="exerciseDialog" style="background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:18px;width:min(540px,94vw);padding:20px">
+<form id="exerciseForm" method="dialog"><div class="row between"><h2 id="exerciseDialogTitle">Novo exercício</h2><button type="button" class="ghost" id="closeExercise">✕</button></div>
+<input type="hidden" id="exerciseId">
+<label>Nome do exercício *</label><input id="exName" required placeholder="Ex.: Mesa flexora">
+<div class="formgrid"><div><label>Grupo muscular</label><select id="exMuscle"><option>Quadríceps</option><option>Posterior de coxa</option><option>Glúteos</option><option>Panturrilhas</option><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Abdômen</option><option>Outro</option></select></div><div><label>Equipamento</label><input id="exEquipment" placeholder="Máquina, barra..."></div></div>
+<label>Link de GIF/vídeo (opcional)</label><input id="exMedia" type="url" placeholder="https://...">
+<label>Observações / execução</label><textarea id="exNotes" placeholder="Ajustes, amplitude, técnica..."></textarea>
+<div class="row" style="margin-top:15px"><button class="primary" type="submit">Salvar exercício</button><button type="button" id="deleteExercise" class="danger hidden">Excluir</button></div></form></dialog>
+<dialog id="addToWorkoutDialog" style="background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:18px;width:min(500px,94vw);padding:20px">
+<div class="row between"><h2>Adicionar exercício</h2><button class="ghost" id="closeAdd">✕</button></div><label>Escolha da biblioteca</label><select id="addExerciseSelect"></select><label>Ou crie um novo exercício</label><button id="createFromWorkout">＋ Cadastrar exercício</button><div class="row" style="margin-top:15px"><button class="primary" id="confirmAdd">Adicionar ao treino</button></div>
+</dialog>
+<script src="app.js"></script>
+</body></html>

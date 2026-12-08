@@ -1,0 +1,21 @@
+TREINO PESSOAL — DIÁRIO SCIENCE BASED
+
+COMO USAR
+1. Extraia todos os arquivos mantendo-os na mesma pasta.
+2. Para testar no computador, abra index.html.
+3. Para instalar como PWA e ter cache offline, publique a pasta em HTTPS (ex.: GitHub Pages).
+4. No iPhone, abra o endereço no Safari > Compartilhar > Adicionar à Tela de Início.
+
+RECURSOS
+- Cadastro e edição de exercícios, grupo muscular, equipamento, observações e link de GIF/vídeo.
+- Sessões de treino com Recognition Set, Warm-up, Feeder Set, Work Set, Back-off Set, Drop Set e Rest-pause.
+- Registro de carga, repetições, RIR, RPE e conclusão por série.
+- Histórico por exercício, maior carga e volume acumulado.
+- Backup JSON e restauração.
+- Armazenamento local no navegador.
+
+IMPORTANTE
+- Os dados ficam no armazenamento local deste navegador/aparelho. Limpar os dados do navegador pode apagá-los.
+- Exporte backups regularmente. O app não sincroniza automaticamente entre aparelhos.
+- A abertura direta do index.html funciona para uso básico; o modo offline instalável (PWA) exige hospedagem HTTPS.
+- O aplicativo não prescreve treino nem substitui avaliação profissional: ele registra a programação que você definir.
