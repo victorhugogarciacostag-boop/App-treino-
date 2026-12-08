@@ -36,7 +36,7 @@ textarea{min-height:75px;resize:vertical}label{display:block;color:var(--muted);
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .empty{padding:30px 12px;text-align:center;color:var(--muted)}
 .hidden{display:none!important}.small{font-size:12px}.tag{color:var(--accent);font-size:11px;font-weight:750}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#252b35;border:1px solid var(--line);padding:11px 16px;border-radius:12px;z-index:20;display:none}
+.timer{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#252b35;border:1px solid var(--line);padding:11px 16px;border-radius:12px;z-index:20;display:none}
 .timer{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums}
 footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:1fr 1fr 1fr 1fr auto}.set .rir{display:none}.sethead .rir{display:none}.formgrid{grid-template-columns:1fr 1fr}h1{font-size:23px}}
@@ -46,7 +46,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}
 <header><div class="top"><div class="brand">TREINO <small>diário science based</small></div><div class="row"><span class="pill" id="saveState">Salvo neste aparelho</span><button class="ghost" id="backupTop">Backup</button></div></div></header>
 <main>
 <nav id="tabs">
-<button class="active" data-tab="home">Visão geral</button><button data-tab="sessions">Treinos</button><button data-tab="library">Exercícios</button><button data-tab="history">Histórico</button><button data-tab="settings">Dados</button>
+<button class="active" data-tab="home">Visão geral</button><button data-tab="sessions">Treinos</button><button data-tab="library">Exercícios</button><button data-tab="history">Histórico</button><button data-tab="analytics">Evolução</button><button data-tab="settings">Dados</button>
 </nav>
 <section id="home" class="page">
 <h1>Seu treinamento, sob controle.</h1><p class="sub">Registre séries, esforço e evolução sem perder a liberdade de programar.</p>
@@ -63,7 +63,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}
 </section>
 <section id="sessions" class="page hidden">
 <div class="row between"><div><h1>Treinos</h1><p class="sub">Monte sessões e registre o que realmente executou.</p></div><button class="primary" id="createWorkout">＋ Novo treino</button></div>
-<div id="activeWorkout"></div><div id="workoutList"></div>
+<div class="card"><div class="row between"><h2>Modelos de treino</h2><button id="saveTemplate">Salvar treino atual como modelo</button></div><div id="templateList"></div></div><div id="activeWorkout"></div><div id="workoutList"></div>
 </section>
 <section id="library" class="page hidden">
 <div class="row between"><div><h1>Exercícios</h1><p class="sub">Sua biblioteca pessoal, com demonstrações opcionais.</p></div><button class="primary" id="addExercise">＋ Exercício</button></div>
@@ -75,6 +75,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}
 <div class="card"><label>Exercício</label><select id="historyExercise"></select><div id="progressSummary" style="margin-top:12px"></div></div>
 <div id="historyList"></div>
 </section>
+<section id="analytics" class="page hidden"><h1>Evolução</h1><p class="sub">Volume semanal e progressão de carga.</p><div class="card"><h2>Volume semanal por grupo muscular</h2><p class="muted small">Séries efetivas concluídas nos últimos 7 dias.</p><div id="weeklyVolume"></div></div><div class="card"><h2>Progressão de carga</h2><label>Exercício</label><select id="analyticsExercise"></select><div id="loadProgress"></div></div><div class="card"><h2>Sugestão de progressão</h2><div id="progressionTip" class="muted">Selecione um exercício com histórico.</div></div></section>
 <section id="settings" class="page hidden">
 <h1>Dados e preferências</h1><p class="sub">Os dados ficam salvos localmente neste navegador/aparelho.</p>
 <div class="card"><h2>Backup e restauração</h2><p class="muted">Exporte um arquivo JSON para guardar seus treinos. Importe esse arquivo para recuperar ou transferir seus dados.</p><div class="row"><button class="primary" id="exportBtn">Exportar backup</button><button id="importBtn">Importar backup</button><input type="file" id="importFile" accept=".json,application/json" class="hidden"></div></div>
