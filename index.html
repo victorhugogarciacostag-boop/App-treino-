@@ -62,8 +62,8 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}
 <div class="card"><h2>Últimos treinos</h2><div id="recent"></div></div>
 </section>
 <section id="sessions" class="page hidden">
-<div class="row between"><div><h1>Treinos</h1><p class="sub">Monte sessões e registre o que realmente executou.</p></div><button class="primary" id="createWorkout">＋ Novo treino</button></div>
-<div class="card"><div class="row between"><h2>Modelos de treino</h2><button id="saveTemplate">Salvar treino atual como modelo</button></div><div id="templateList"></div></div><div id="activeWorkout"></div><div id="workoutList"></div>
+<div class="row between"><div><h1>Treinos</h1><p class="sub">Monte suas fichas, salve e inicie quando for treinar.</p></div><div class="row"><button id="createWorkout">＋ Treino livre</button><button class="primary" id="createTemplate">＋ Criar ficha</button></div></div>
+<div class="card"><div class="row between"><h2>Minhas fichas salvas</h2><button id="saveTemplate">Salvar sessão atual como ficha</button></div><p class="muted small">Crie uma ficha antes do treino ou transforme uma sessão em modelo para reutilizar.</p><div id="templateList"></div></div><div id="activeWorkout"></div><div id="workoutList"></div>
 </section>
 <section id="library" class="page hidden">
 <div class="row between"><div><h1>Exercícios</h1><p class="sub">Sua biblioteca pessoal, com demonstrações opcionais.</p></div><button class="primary" id="addExercise">＋ Exercício</button></div>
@@ -93,6 +93,13 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}
 <label>Link de GIF/vídeo (opcional)</label><input id="exMedia" type="url" placeholder="https://...">
 <label>Observações / execução</label><textarea id="exNotes" placeholder="Ajustes, amplitude, técnica..."></textarea>
 <div class="row" style="margin-top:15px"><button class="primary" type="submit">Salvar exercício</button><button type="button" id="deleteExercise" class="danger hidden">Excluir</button></div></form></dialog>
+<dialog id="templateDialog" style="background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:18px;width:min(600px,94vw);padding:20px">
+<form id="templateForm"><div class="row between"><h2 id="templateDialogTitle">Criar ficha de treino</h2><button type="button" class="ghost" id="closeTemplate">✕</button></div>
+<label>Nome da ficha *</label><input id="templateName" required placeholder="Ex.: Upper A — Peito, costas e braços">
+<label>Adicionar exercício</label><div class="row"><select id="templateExerciseSelect" style="flex:1;min-width:0"></select><button type="button" id="addTemplateExercise" class="primary">Adicionar</button></div>
+<div id="templateDraftItems" style="margin-top:12px"></div>
+<p class="muted small">Defina quantas séries de trabalho serão preparadas para cada exercício. Você poderá ajustar tipos, cargas, repetições e RIR/RPE durante a sessão.</p>
+<div class="row" style="margin-top:16px"><button class="primary" type="submit">Salvar ficha</button><button type="button" id="cancelTemplate">Cancelar</button></div></form></dialog>
 <dialog id="addToWorkoutDialog" style="background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:18px;width:min(500px,94vw);padding:20px">
 <div class="row between"><h2>Adicionar exercício</h2><button class="ghost" id="closeAdd">✕</button></div><label>Escolha da biblioteca</label><select id="addExerciseSelect"></select><label>Ou crie um novo exercício</label><button id="createFromWorkout">＋ Cadastrar exercício</button><div class="row" style="margin-top:15px"><button class="primary" id="confirmAdd">Adicionar ao treino</button></div>
 </dialog>
