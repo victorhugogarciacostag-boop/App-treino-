@@ -1,9 +1,9 @@
 {
-  "name": "Treino — Diário Science Based",
-  "short_name": "Meu Treino",
+  "name": "Team Vitão — Training Log",
+  "short_name": "Team Vitão",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0d0f13",
-  "theme_color": "#111318",
-  "description": "Diário pessoal de treinamento."
+  "background_color": "#08090c",
+  "theme_color": "#08090c",
+  "description": "Diário pessoal de musculação com controle Science Based."
 }

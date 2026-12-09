@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111318">
+<meta name="theme-color" content="#08090c">
 <meta name="description" content="Diário pessoal de treinamento com controle de séries, RIR, RPE e progressão.">
 <link rel="manifest" href="manifest.json">
 <title>Treino — Diário Science Based v3</title>
 <style>
-:root{--bg:#0d0f13;--panel:#171a21;--panel2:#20242d;--line:#2d333e;--txt:#f2f4f8;--muted:#9ba4b3;--accent:#b7f36b;--red:#ff7777;--radius:16px}
+:root{--bg:#08090c;--panel:#121419;--panel2:#1b1e25;--line:#292d36;--txt:#f5f5f7;--muted:#969ba6;--accent:#ed1c35;--red:#ff596b;--radius:16px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0d0f13ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-left))}
+header{position:sticky;top:0;z-index:5;background:#08090ced;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-left))}
 .top{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:850;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}
+.brandmark{display:flex;align-items:center;gap:11px}.tvlogo{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#f32942,#a90018);color:white;font-weight:950;font-style:italic;font-size:17px;letter-spacing:-2px;box-shadow:0 5px 18px #ed1c3540;border:1px solid #ff6575}.brand{font-weight:900;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-weight:650;font-size:9px;letter-spacing:1.7px;text-transform:uppercase;margin-top:2px}
 main{max-width:900px;margin:auto;padding:18px 14px 100px}
 nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}
 nav button{white-space:nowrap}
 button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 13px;border-radius:11px;font-weight:650;cursor:pointer}
-button.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 5px 18px #ed1c3528}
 button.ghost{background:transparent}button.danger{color:var(--red)}
-button.active{border-color:var(--accent);color:var(--accent);background:#b7f36b12}
+button.active{border-color:var(--accent);color:#fff;background:#ed1c3520}
 h1{font-size:26px;margin:8px 0 4px}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
 p.sub,.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -36,20 +36,20 @@ textarea{min-height:75px;resize:vertical}label{display:block;color:var(--muted);
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .empty{padding:30px 12px;text-align:center;color:var(--muted)}
 .hidden{display:none!important}.small{font-size:12px}.tag{color:var(--accent);font-size:11px;font-weight:750}
-.timer{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#252b35;border:1px solid var(--line);padding:11px 16px;border-radius:12px;z-index:20;display:none}
-.timer{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums}
+.timer{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums}.previous{background:#1b1e25;border:1px solid #303541;border-radius:10px;padding:9px 11px;margin:9px 0;color:#c4c8d0;font-size:12px}.previous b{color:#fff}.sessionclock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.set button{padding:8px 9px}.section-kicker{font-size:10px;letter-spacing:1.5px;color:var(--accent);font-weight:850}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#252b35;border:1px solid var(--line);padding:11px 16px;border-radius:12px;z-index:20;display:none}
+.timer{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums}.previous{background:#1b1e25;border:1px solid #303541;border-radius:10px;padding:9px 11px;margin:9px 0;color:#c4c8d0;font-size:12px}.previous b{color:#fff}.sessionclock{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.set button{padding:8px 9px}.section-kicker{font-size:10px;letter-spacing:1.5px;color:var(--accent);font-weight:850}
 footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:1.15fr .8fr .8fr .65fr auto auto}.set .rir{display:none}.sethead .rir{display:none}.formgrid{grid-template-columns:1fr 1fr}h1{font-size:23px}}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand">TREINO <small>diário science based</small></div><div class="row"><span class="pill" id="saveState">Salvo neste aparelho</span><button class="ghost" id="backupTop">Backup</button></div></div></header>
+<header><div class="top"><div class="brandmark"><span class="tvlogo">TV</span><div class="brand">TEAM VITÃO <small>SCIENCE BASED TRAINING</small></div></div><div class="row"><span class="pill" id="saveState">Salvo neste aparelho</span><button class="ghost" id="backupTop">Backup</button></div></div></header>
 <main>
 <nav id="tabs">
 <button class="active" data-tab="home">Visão geral</button><button data-tab="sessions">Treinos</button><button data-tab="library">Exercícios</button><button data-tab="history">Histórico</button><button data-tab="analytics">Evolução</button><button data-tab="settings">Dados</button>
 </nav>
 <section id="home" class="page">
-<h1>Seu treinamento, sob controle.</h1><p class="sub">Registre séries, esforço e evolução sem perder a liberdade de programar.</p>
+<h1>Seu treino. Sua evolução.</h1><p class="sub">Planeje com critério. Registre cada série. Evolua com consistência.</p>
 <div class="grid">
 <div class="card"><div class="stat" id="statWorkouts">0</div><div class="statlabel">Treinos registrados</div></div>
 <div class="card"><div class="stat" id="statExercises">0</div><div class="statlabel">Exercícios cadastrados</div></div>
@@ -82,7 +82,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px 0}
 <div class="card"><h2>Instalar no celular</h2><p class="muted">Publique os arquivos em um endereço HTTPS (por exemplo, GitHub Pages), abra no navegador e use “Adicionar à Tela de Início”. O app pode funcionar offline depois de carregado.</p></div>
 <div class="card"><h2>Gerenciar dados</h2><button class="danger" id="clearData">Apagar todos os dados deste aparelho</button></div>
 </section>
-<footer>Treino pessoal • Seus registros são seus. Faça backups regularmente.</footer>
+<footer>TEAM VITÃO • TRAINING LOG • Seus dados permanecem neste aparelho.</footer>
 </main>
 <div class="toast" id="toast"></div>
 <dialog id="exerciseDialog" style="background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:18px;width:min(540px,94vw);padding:20px">
